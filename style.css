@@ -1,0 +1,108 @@
+/* Theme colours: change these to customise the app */
+:root {
+  --bg: #100c24;
+  --card: #1b1538;
+  --line: #352b63;
+  --text: #f1eeff;
+  --muted: #aaa2d0;
+  --purple: #9b6bff;
+  --blue: #4cc3ff;
+  --pink: #ff6fb5;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 1.5rem 1rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+header, main { max-width: 900px; margin: 0 auto; }
+header { margin-bottom: 1.5rem; }
+h1 { margin: 0; font-size: 2.4rem; color: var(--pink); }
+header p { margin: 0; color: var(--muted); }
+h2 { margin: 0 0 .75rem; font-size: 1.2rem; color: var(--blue); }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.history { grid-column: 1 / -1; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem;
+  transition: border-color .2s;
+}
+.card:hover { border-color: var(--purple); }
+
+/* The preview looks like a printed receipt */
+.receipt { border-top: 6px solid var(--pink); border-bottom: 3px dashed var(--pink); }
+
+label { display: block; margin: .9rem 0 .3rem; }
+
+input, select, button {
+  font: inherit;
+  color: var(--text);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: .65rem .8rem;
+}
+input, select { width: 100%; background: var(--bg); }
+
+button {
+  background: var(--line);
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.15); }
+button:disabled { opacity: .5; cursor: default; }
+.primary { background: linear-gradient(90deg, #7442e8, #c93d86); border: 0; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.row { display: flex; gap: .5rem; }
+.row input, .row .primary { flex: 1; min-width: 0; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.chips button { border-color: var(--purple); border-radius: 99px; padding: .3rem .8rem; }
+
+.error { color: var(--pink); min-height: 1.5em; margin: .6rem 0; }
+
+.lines li, #history li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .5rem 0;
+  border-bottom: 1px dashed var(--line);
+  overflow-wrap: anywhere;
+}
+#result { margin-top: 1.25rem; }
+#result button { margin-top: 1rem; width: 100%; }
+#empty, .muted { color: var(--muted); }
+
+@media (max-width: 700px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 1.9rem; }
+}
+
+/* Restaurant bill look */
+.receipt { width: 100%; max-width: 360px; justify-self: center; background: #fffdf5; color: #222;
+  font-family: "Courier New", monospace; border: 0; border-radius: 0; padding-bottom: 2rem;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
+.receipt h2 { color: #222; text-align: center; }
+.receipt h3 { text-align: center; margin: 0; border-top: 2px dashed #222; padding-top: .75rem; }
+.receipt p { margin: .25rem 0; }
+.receipt .center { text-align: center; }
+.receipt .muted { color: #555; }
+.receipt .lines { margin-top: .75rem; }
+.receipt .total { border-top: 2px solid #222; font-weight: bold; font-size: 1.15rem; }

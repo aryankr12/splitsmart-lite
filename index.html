@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SplitSmart Lite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SplitSmart Lite</h1>
+    <p>One bill, equal shares, no awkward maths.</p>
+  </header>
+
+  <main>
+    <form id="bill-form" class="card" novalidate>
+      <h2>New bill</h2>
+
+      <label for="bill-name">Bill name</label>
+      <input id="bill-name" maxlength="40" placeholder="Friday dinner">
+
+      <label for="amount">Total amount (₹)</label>
+      <input id="amount" inputmode="decimal" placeholder="1200.50">
+
+      <label for="person">Add people</label>
+      <div class="row">
+        <input id="person" maxlength="25" placeholder="Name">
+        <button type="button" id="add-btn">Add</button>
+      </div>
+      <ul id="people" class="chips"></ul>
+
+      <label for="payer">Who paid?</label>
+      <select id="payer"></select>
+
+      <p id="error" class="error" role="alert"></p>
+
+      <div class="row">
+        <button type="submit" class="primary">Calculate</button>
+        <button type="button" id="reset-btn">Reset</button>
+      </div>
+    </form>
+
+    <section class="card receipt">
+      <h2>Live preview</h2>
+      <div id="preview" aria-live="polite"></div>
+
+      <div id="result" hidden>
+        <h2>Who owes whom</h2>
+        <ul id="owes" class="lines"></ul>
+        <button type="button" id="save-btn" class="primary">Save split</button>
+      </div>
+    </section>
+
+    <section class="card history">
+      <h2>History</h2>
+      <p id="empty">No saved splits yet. Calculate a bill and choose “Save split”.</p>
+      <ul id="history"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
